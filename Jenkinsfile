@@ -12,7 +12,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t restaurant-service:jenkins .'
+                sh 'docker build -t order-service:jenkins .'
             }
         }
 
@@ -56,11 +56,11 @@ pipeline {
         stage('Docker Push') {
             steps {
                 sh '''
-                    docker tag restaurant-service:jenkins \
-                    724680459203.dkr.ecr.ap-south-1.amazonaws.com/restaurant-service:jenkins
+                    docker tag 	order-service:jenkins \
+                    724680459203.dkr.ecr.ap-south-1.amazonaws.com/order-service:jenkins
 
                     docker push \
-                    724680459203.dkr.ecr.ap-south-1.amazonaws.com/restaurant-service:jenkins
+                    724680459203.dkr.ecr.ap-south-1.amazonaws.com/order-service:jenkins
                 '''
             }
         }
@@ -83,9 +83,9 @@ pipeline {
                             --parameters 'commands=[
                                 "set -e",
                                 "aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 724680459203.dkr.ecr.ap-south-1.amazonaws.com",
-                                "docker pull 724680459203.dkr.ecr.ap-south-1.amazonaws.com/restaurant-service:jenkins",
-                                "docker rm -f restaurant-service || true",
-                                "docker run -d --name restaurant-service --network restaurant-network -p 9097:9097 --env-file /home/ec2-user/restaurant-service.env 724680459203.dkr.ecr.ap-south-1.amazonaws.com/restaurant-service:jenkins"
+                                "docker pull 724680459203.dkr.ecr.ap-south-1.amazonaws.com/order-service:jenkins",
+                                "docker rm -f order-service || true",
+                                "docker run -d --name order-service --network order-network -p 9096:9096 --env-file /home/ec2-user/order-service.env 724680459203.dkr.ecr.ap-south-1.amazonaws.com/order-service:jenkins"
                             ]' \
                             --query 'Command.CommandId' \
                             --output text)
